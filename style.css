@@ -1,0 +1,860 @@
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/*main*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+
+    /* Christmas background */
+    background:
+        linear-gradient(
+            rgba(70, 0, 0, 0.45),
+            rgba(20, 0, 0, 0.65)
+        ),
+        url("christmas img.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    overflow-x: hidden;
+}
+
+
+/* container*/
+
+.container {
+    width: min(900px, 92%);
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+
+/*header*/
+
+header {
+    margin-bottom: 35px;
+}
+
+.title {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: clamp(45px, 8vw, 80px);
+    font-weight: 700;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 10px #ffd700,
+        0 0 25px rgba(255, 215, 0, 0.8),
+        0 0 45px rgba(255, 0, 0, 0.6);
+
+    animation: titleGlow 2.5s ease-in-out infinite alternate;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-top: 8px;
+    letter-spacing: 2px;
+    color: #ffe9a8;
+}
+
+
+/* christmas tree section*/
+
+#christmas-tree {
+    position: relative;
+
+    background:
+        linear-gradient(
+            rgba(0, 20, 10, 0.45),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("ny.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    padding: 50px 30px;
+    margin: 30px 0;
+
+    border-radius: 25px;
+
+    border: 2px solid rgba(255, 215, 0, 0.5);
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 40px rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(5px);
+
+    overflow: hidden;
+}
+
+
+/* Golden glow inside tree section */
+
+#christmas-tree::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+
+    background: rgba(255, 215, 0, 0.18);
+
+    filter: blur(80px);
+
+    top: -100px;
+    right: -80px;
+
+    border-radius: 50%;
+}
+
+#christmas-tree::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+
+    background: rgba(0, 255, 120, 0.12);
+
+    filter: blur(70px);
+
+    bottom: -100px;
+    left: -80px;
+
+    border-radius: 50%;
+}
+
+
+/*message card*/
+
+.message {
+    position: relative;
+    z-index: 2;
+
+    max-width: 700px;
+    margin: 25px auto;
+
+    padding: 25px;
+
+    font-size: 19px;
+    line-height: 1.8;
+
+    color: #fff;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.3);
+
+    transition: 0.4s ease;
+}
+
+.message:hover {
+    transform: translateY(-5px);
+
+    background: rgba(255, 255, 255, 0.17);
+
+    border-color: #ffd700;
+
+    box-shadow:
+        0 12px 40px rgba(255, 215, 0, 0.25);
+}
+
+
+/* buttons*/
+
+.toggleButton {
+    position: relative;
+    z-index: 3;
+
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    padding: 12px 28px;
+
+    margin: 15px 5px;
+
+    color: #8b0000;
+
+    background: linear-gradient(
+        135deg,
+        #fff7b2,
+        #ffd700
+    );
+
+    border: none;
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 20px rgba(255, 215, 0, 0.4);
+
+    transition: all 0.3s ease;
+}
+
+.toggleButton:hover {
+    transform: translateY(-4px) scale(1.05);
+
+    box-shadow:
+        0 10px 30px rgba(255, 215, 0, 0.7);
+}
+
+.toggleButton:active {
+    transform: scale(0.96);
+}
+
+
+/* extra content*/
+
+#extraContent {
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(12px);
+
+    animation: fadeIn 0.6s ease;
+}
+
+
+/* footer*/
+
+footer {
+    margin-top: 50px;
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    border-top: 1px solid rgba(255, 215, 0, 0.3);
+
+    backdrop-filter: blur(10px);
+
+    color: #eee;
+
+    font-size: 15px;
+}
+
+footer span {
+    color: #ffd700;
+}
+
+
+/* christmas light effect */
+
+body::before {
+    content: "✦  ✧  ✦  ✧  ✦  ✧  ✦  ✧  ✦";
+
+    position: fixed;
+
+    top: 10px;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 25px;
+    letter-spacing: 18px;
+
+    color: #ffd700;
+
+    text-shadow:
+        0 0 8px #ffd700,
+        0 0 15px red,
+        0 0 20px green;
+
+    opacity: 0.9;
+
+    z-index: 100;
+
+    pointer-events: none;
+
+    animation: lights 2s infinite alternate;
+}
+
+
+/* snow effect*/
+
+body.snowfall::after {
+    content:
+        "❄  ❅  ❄  ❆  ❄  ❅  ❄  ❆  ❄  ❅  ❄  ❆";
+
+    position: fixed;
+
+    top: -20px;
+    left: 0;
+
+    width: 100%;
+
+    font-size: 25px;
+    word-spacing: 45px;
+
+    color: white;
+
+    opacity: 0.75;
+
+    pointer-events: none;
+
+    animation: snowfall 10s linear infinite;
+
+    z-index: 99;
+}
+
+
+/* animation */
+
+@keyframes titleGlow {
+
+    from {
+        text-shadow:
+            0 0 8px #ffd700,
+            0 0 15px rgba(255, 0, 0, 0.5);
+    }
+
+    to {
+        text-shadow:
+            0 0 15px #ffd700,
+            0 0 35px #ffd700,
+            0 0 50px rgba(255, 0, 0, 0.7);
+    }
+}
+
+
+@keyframes lights {
+
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes snowfall {
+
+    from {
+        transform: translateY(-20px);
+    }
+
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+
+/*mobile responsive*/
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 40px 15px;
+    }
+
+    .title {
+        font-size: 48px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    #christmas-tree {
+        padding: 35px 15px;
+        border-radius: 18px;
+    }
+
+    .message {
+        font-size: 16px;
+        line-height: 1.6;
+        padding: 18px;
+    }
+
+    .toggleButton {
+        font-size: 19px;
+        padding: 10px 22px;
+    }
+
+    body::before {
+        font-size: 18px;
+        letter-spacing: 8px;
+    }
+}
+
+
+
+/* image section*/
+
+.image-section {
+    margin: 50px 0;
+}
+
+.image-card {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35);
+
+    transition: 0.4s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(255, 215, 0, 0.7);
+
+    box-shadow:
+        0 20px 50px rgba(255, 215, 0, 0.18);
+}
+
+.image-card img {
+    width: 50%;
+    height: 330px;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.image-card:hover img {
+    transform: scale(1.06);
+}
+
+.image-content {
+    width: 50%;
+    padding: 35px;
+}
+
+.image-content h2 {
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 32px;
+
+    color: #ffd700;
+
+    margin: 10px 0;
+}
+
+.image-content p {
+    line-height: 1.8;
+
+    font-size: 16px;
+
+    color: #f5f5f5;
+}
+
+.section-icon {
+    font-size: 35px;
+}
+
+
+/* countdown*/
+
+.countdown-section {
+    margin: 50px 0;
+    padding: 35px 20px;
+
+    background: rgba(0, 0, 0, 0.30);
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.countdown-section h2 {
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 35px;
+
+    color: #ffd700;
+}
+
+#countdown {
+    margin-top: 20px;
+
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 38px;
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px #ffd700,
+        0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+
+/* greeting card section*/
+
+.greeting-section {
+    margin: 50px 0;
+}
+
+.extraContent {
+    display: none;
+
+    max-width: 700px;
+
+    margin: 25px auto 0;
+
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 215, 0, 0.4);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(15px);
+
+    animation: fadeIn 0.6s ease;
+}
+
+.extraContent h2 {
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 35px;
+
+    color: #ffd700;
+}
+
+.extraContent p {
+    line-height: 1.8;
+
+    margin: 15px 0;
+}
+
+.christmas-wish {
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 25px;
+
+    color: #ffd700;
+}
+
+
+/* tradition section*/
+
+.tradition-section {
+    display: flex;
+    align-items: center;
+
+    margin: 70px 0;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.tradition-image {
+    width: 50%;
+    height: 330px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.tradition-image img {
+    width: 100%;
+    height: 330px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.tradition-content {
+    width: 50%;
+
+    padding: 35px;
+}
+
+.tradition-content h2 {
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 35px;
+
+    color: #ffd700;
+
+    margin: 10px 0 15px;
+}
+
+.tradition-content p {
+    line-height: 1.8;
+}
+
+.highlight-text {
+    color: #ffd700;
+
+    font-weight: 600;
+
+    margin-top: 20px;
+}
+
+
+/* music section*/
+
+.music-section {
+    margin: 60px 0;
+
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.music-section h2 {
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 32px;
+
+    color: #ffd700;
+}
+
+.music-section audio {
+    width: min(500px, 100%);
+
+    margin-top: 20px;
+}
+
+
+/* mobile*/
+
+@media (max-width: 700px) {
+
+    .image-card,
+    .tradition-section {
+        flex-direction: column;
+    }
+
+    .image-card img,
+    .image-content,
+    .tradition-image,
+    .tradition-content {
+        width: 100%;
+    }
+
+    .image-card img,
+    .tradition-image img {
+        height: 250px;
+    }
+
+    .image-content,
+    .tradition-content {
+        padding: 25px;
+    }
+
+    .image-content h2,
+    .tradition-content h2 {
+        font-size: 28px;
+    }
+
+    #countdown {
+        font-size: 27px;
+    }
+}
+/* winter-image */
+
+.winter-section {
+    display: flex;
+    align-items: stretch;
+    margin: 60px 0;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.45);
+
+    transition: 0.4s ease;
+}
+
+/* Hover effect for the whole card */
+
+.winter-section:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(180, 230, 255, 0.8);
+
+    box-shadow:
+        0 20px 50px rgba(100, 180, 255, 0.25);
+}
+
+
+/*image*/
+
+.winter-image {
+    width: 55%;
+    overflow: hidden;
+    margin: 20px ;
+}
+
+.winter-image img {
+    width: 100%;
+    height: 380px;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.7s ease;
+}
+
+/* Zoom image when hovering */
+
+.winter-section:hover .winter-image img {
+    transform: scale(1.06);
+}
+
+
+/* text */
+
+.winter-content {
+    width: 45%;
+
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.winter-content .section-icon {
+    font-size: 40px;
+}
+
+.winter-content h2 {
+    font-family: 'Mountains of Christmas', cursive;
+
+    font-size: 38px;
+
+    margin: 10px 0 15px;
+
+    color: #dff7ff;
+
+    text-shadow:
+        0 0 10px rgba(150, 220, 255, 0.8);
+}
+
+.winter-content p {
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: #f1faff;
+
+    margin-bottom: 12px;
+}
+
+.winter-highlight {
+    color: #bcecff !important;
+
+    font-weight: 600;
+
+    margin-top: 10px;
+}
+
+
+/* mobile responsive*/
+
+@media (max-width: 700px) {
+
+    .winter-section {
+        flex-direction: column;
+    }
+
+    .winter-image {
+        width: 100%;
+    }
+
+    .winter-content {
+        width: 100%;
+        padding: 28px 22px;
+    }
+
+    .winter-image img {
+        height: 260px;
+    }
+
+    .winter-content h2 {
+        font-size: 30px;
+    }
+
+    .winter-content p {
+        font-size: 15px;
+    }
+}
